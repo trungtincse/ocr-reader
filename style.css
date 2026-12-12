@@ -1,0 +1,90 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: #f5f6f8;
+  color: #1f2328;
+}
+
+main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+h1 { margin: 0 0 4px; font-size: 24px; }
+.hint { margin: 0 0 16px; color: #57606a; }
+
+kbd {
+  border: 1px solid #d0d7de;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  padding: 0 5px;
+  font-size: 12px;
+  background: #fff;
+}
+
+.controls {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+select, button, .btn {
+  font: inherit;
+  padding: 6px 12px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+select { margin-left: 6px; }
+button:disabled { opacity: .5; cursor: default; }
+.btn { background: #0969da; color: #fff; border-color: #0969da; }
+
+.panes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  min-height: 70vh;
+}
+@media (max-width: 800px) { .panes { grid-template-columns: 1fr; } }
+
+.pane {
+  background: #fff;
+  border: 1px solid #d0d7de;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #afb8c1;
+  outline: none;
+  min-height: 300px;
+}
+.drop:focus, .drop.over { border-color: #0969da; background: #f0f6ff; }
+#placeholder { color: #8c959f; padding: 24px; text-align: center; }
+#preview { max-width: 100%; max-height: 75vh; object-fit: contain; }
+
+.result { display: flex; flex-direction: column; }
+.result-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #d0d7de;
+  font-size: 14px;
+  color: #57606a;
+}
+#progress { width: 100%; height: 4px; display: block; }
+#output {
+  flex: 1;
+  min-height: 300px;
+  border: 0;
+  padding: 12px;
+  resize: none;
+  font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  outline: none;
+}
